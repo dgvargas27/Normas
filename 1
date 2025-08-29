@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Repositorio de Normas</title>
+  <style>
+    body { font-family: Arial; margin: 20px; }
+    header { text-align: center; margin-bottom: 20px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    th { background: #f4f4f4; }
+    input { margin-bottom: 10px; padding: 5px; width: 100%; }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="logo.png" alt="Logo" height="60">
+    <h1>Repositorio de Normas</h1>
+  </header>
+
+  <input type="text" id="search" placeholder="Buscar normas...">
+
+  <table id="normas">
+    <thead>
+      <tr><th>Título</th><th>Año</th><th>Entidad</th><th>Tema</th><th>Descarga</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Norma Ambiental</td><td>2020</td><td>Ministerio X</td><td>Medio Ambiente</td>
+        <td><a href="docs/norma-ambiental.pdf" target="_blank">Ver/Descargar</a></td>
+      </tr>
+      <tr>
+        <td>Norma Laboral</td><td>2022</td><td>Ministerio Y</td><td>Trabajo</td>
+        <td><a href="docs/norma-laboral.pdf" target="_blank">Ver/Descargar</a></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <script>
+    const input = document.getElementById("search");
+    input.addEventListener("keyup", function() {
+      let filter = input.value.toLowerCase();
+      let rows = document.querySelectorAll("#normas tbody tr");
+      rows.forEach(row => {
+        let text = row.innerText.toLowerCase();
+        row.style.display = text.includes(filter) ? "" : "none";
+      });
+    });
+  </script>
+</body>
+</html>
+
